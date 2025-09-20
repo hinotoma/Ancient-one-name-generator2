@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lovecraftian Cute Name Generator ✨🐙</title>
+<style>
+  body {
+    font-family: 'Comic Sans MS', sans-serif;
+    text-align: center;
+    padding: 50px;
+    background: #0d0d0d;
+    color: #f0f0f0;
+    overflow: hidden;
+  }
+  h1 {
+    font-size: 3em;
+    color: #ff6f61;
+    text-shadow: 2px 2px #000;
+  }
+  button {
+    padding: 15px 30px;
+    font-size: 18px;
+    margin-top: 20px;
+    cursor: pointer;
+    background: #333;
+    color: #f0f0f0;
+    border: 2px solid #ff6f61;
+    border-radius: 10px;
+    transition: 0.2s;
+  }
+  button:hover {
+    background: #555;
+    color: #ff6f61;
+  }
+  #name {
+    margin-top: 40px;
+    font-size: 36px;
+    font-weight: bold;
+    display: inline-block;
+    transition: transform 0.2s;
+    position: relative;
+  }
+  .sparkle {
+    position: absolute;
+    font-size: 14px;
+    animation: float 2s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1;}
+    100% { transform: translateY(-50px) rotate(360deg); opacity: 0;}
+  }
+</style>
+</head>
+<body>
+
+<h1>Lovecraftian Cute Name Generator ✨🐙</h1>
+<p>Click the button to summon an adorably eldritch name!</p>
+<button onclick="generateName()">Generate Name</button>
+
+<div id="name">Your Name Appears Here 🐙</div>
+
+<script>
+const prefixes = ["Cthu", "Nyar", "Aza", "Yogi", "Shub", "Squish", "Tentac", "Blob", "Oozy", "Cosmic", "Spooky", "Globby", "Wiggly"];
+const roots = ["lhu", "thulhu", "soth", "nigh", "goat", "blob", "pod", "cube", "puff", "tentacle", "ink", "shadow", "herd", "globe", "chaos", "horror", "noodle"];
+const suffixes = ["ie", "y", "o", "puff", "bun", "nugget", "muffin", "wobbles", "wiggles", "doodle", "boo", "sprout", "kins", "wuzzy"];
+const miniWords = ["Tiny", "Lil’", "Baby", "Mini", "Snuggle", "Fuzzy", "Wiggly", ""];
+const colors = ["#ff6f61","#61ffb0","#61b0ff","#ff61e9","#fff261","#b061ff","#61fff4"];
+const tentacles = ["🐙","🦑","🌀","👾","🌌"];
+const sparkles = ["✨","🌟","💫","🌌","💥"];
+
+function randomItem(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function generateName() {
+  const mini = randomItem(miniWords);
+  const prefix = randomItem(prefixes);
+  const root = randomItem(roots);
+  const suffix = randomItem(suffixes);
+  const tentacle = randomItem(tentacles);
+  const nameText = `${mini ? mini + ' ' : ''}${prefix}${root}${suffix} ${tentacle}`;
+  
+  const color = randomItem(colors);
+  const size = Math.floor(Math.random() * 10) + 32; // 32-42px font
+  const rotation = Math.floor(Math.random() * 20 - 10); // -10 to 10 deg
+
+  const nameDiv = document.getElementById("name");
+  nameDiv.innerText = nameText;
+  nameDiv.style.color = color;
+  nameDiv.style.fontSize = size + "px";
+  nameDiv.style.transform = `rotate(${rotation}deg)`;
+
+  // Add sparkles
+  for (let i=0; i<5; i++) {
+    const sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.style.left = Math.random() * 100 + '%';
+    sparkle.style.top = Math.random() * 50 + '%';
+    sparkle.style.color = randomItem(colors);
+    sparkle.innerText = randomItem(sparkles);
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 2000 + Math.random()*1000);
+  }
+}
+</script>
+
+</body>
+</html>
